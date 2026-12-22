@@ -29,6 +29,7 @@ HOST = {
 SKILLS = (
     "egm", "egm-bootstrap", "egm-brainstorm", "egm-draft", "egm-drift-report",
     "egm-lite", "egm-resolve", "egm-review", "egm-review-loop",
+    "egm-implement",
 )
 REQUIRED_SKILL_FILES = ("SKILL.md", "agents/openai.yaml", "assets/icon.svg")
 OPENAI_FILES = tuple(
@@ -45,6 +46,7 @@ REQUIRED_SHARED = (
     "skills/egm-bootstrap/references/worker-return.schema.json",
     "skills/egm-bootstrap/references/templates.md",
     "skills/egm-draft/references/design_doc.md",
+    "skills/egm-implement/references/workflow.md",
 ) + tuple(
     f"skills/{skill}/{name}"
     for skill in SKILLS

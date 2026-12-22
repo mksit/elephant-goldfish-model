@@ -8,7 +8,8 @@ from pathlib import Path
 from .test_harnesses import EXPECTED_SKILLS, frontmatter
 
 GOLDFISH_REVIEW_SKILLS = frozenset(
-    {"egm-brainstorm", "egm-lite", "egm-review", "egm-review-loop"}
+    {"egm-brainstorm", "egm-lite", "egm-review", "egm-review-loop",
+     "egm-implement"}
 )
 
 

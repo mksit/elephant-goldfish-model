@@ -102,6 +102,7 @@ def test_combined_bundle_contains_all_runtime_skills(tmp_path: Path) -> None:
         f"skills/{name}/SKILL.md" for name in (
             "egm", "egm-bootstrap", "egm-brainstorm", "egm-draft", "egm-drift-report",
             "egm-lite", "egm-resolve", "egm-review", "egm-review-loop", "egm-in-chat",
+            "egm-implement",
         )
     }
     for name in ("SKILL.md", "agents/openai.yaml", "assets/icon.svg"):

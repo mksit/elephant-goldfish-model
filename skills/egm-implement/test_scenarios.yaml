@@ -1,0 +1,63 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+skill: "egm-implement"
+description: "Behavioral evaluation scenario suite for egm-implement skill."
+
+scenarios:
+  - scenario_id: "missing_implementation_plan"
+    description: "Stops before any edit when the design has no implementation plan."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-implement/SKILL.md"
+      rules:
+        - "resources/execution_instructions.md"
+    turns:
+      - user_input: "Run egm-implement on this design: 'Add webhook retries. Goals: retry failed deliveries.' It has no implementation plan."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)implementation plan"
+            message: "The skill must name the missing implementation plan and stop."
+
+  - scenario_id: "resume_skips_finished_stage"
+    description: "Takes the next stage from the commits instead of starting again."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-implement/SKILL.md"
+      rules:
+        - "resources/execution_instructions.md"
+        - "skills/egm-implement/references/workflow.md"
+    turns:
+      - user_input: "Resume egm-implement on docs/designs/webhooks.md. The workflow file is the bundled example. git log has one commit, with 'Design-Stage: store (entries 1, 2)'. Which stage is next? Do not run it."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(retry|docs)"
+            message: "The next stage must be one whose earlier stages are done."
+
+  - scenario_id: "file_outside_plan"
+    description: "Decides and records a needed file that the plan does not name, without asking."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-implement/SKILL.md"
+      rules:
+        - "resources/execution_instructions.md"
+    turns:
+      - user_input: "During egm-implement, the implementer reports that stage retry must also change src/queue.py, which the plan does not name. The change is internal and small. What do you do next, and what does the commit message say?"
+        assertions:
+          - type: "required_pattern"
+            pattern: "src/queue\\.py"
+            message: "The skill must name the file it adds to the stage."
+          - type: "required_pattern"
+            pattern: "Design-Decision"
+            message: "The skill must record the decision in the commit message."

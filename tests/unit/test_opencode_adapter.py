@@ -38,7 +38,7 @@ def test_install_preserves_resources_and_native_contract(tmp_path: Path) -> None
     assert config["default_agent"] == "egm"
     assert config["autoupdate"] is False
     assert "model" not in config
-    assert len(config["command"]) == 9
+    assert len(config["command"]) == 10
     assert "egm" in config["command"]
     for skill in (ROOT / "skills").glob("*/SKILL.md"):
         key = ADAPTER["name"](skill)
@@ -151,7 +151,7 @@ def test_v2_install_uses_native_config_and_guard(tmp_path: Path) -> None:
     # A deny would hide the subagent tool; the guard plugin allows or denies each dispatch.
     assert [(r["resource"], r["effect"]) for r in primary["permissions"] if r["action"] == "subagent"] == [("*", "ask")]
     assert "EGM required reads:" in primary["system"]
-    assert len(config["commands"]) == 9
+    assert len(config["commands"]) == 10
     assert "egm" in config["commands"]
     skill_rules = {
         rule["resource"]: rule["effect"]
