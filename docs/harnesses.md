@@ -151,35 +151,38 @@ question.
 
 ## Artifact Directory
 
-Skills write briefs, drafts, and reports to the working directory, or to the
-harness's artifact directory if it has one. In Claude Code, Claude Cowork,
-Codex, and ChatGPT, you can name another folder. Add this line to your prompt,
-or to an agent instructions file that your harness loads (`CLAUDE.md` or
-`AGENTS.md`, in the project or at user level):
+Skills write briefs, drafts, and reports to `.agent_space/` at the repository
+root. In a linked git worktree, this is the root of the main checkout, the
+parent of `git rev-parse --path-format=absolute --git-common-dir`, so that every
+worktree shares one folder. It needs no confirmation. Outside a git repository,
+the folder is in the working directory. Existing design docs and other project
+files do not move.
 
-```text
-EGM artifact directory: .dev/docs
-```
+All files of one design go in `designs/<design>/` inside the folder:
 
-A relative path is relative to the working directory. If a path set in an
-instructions file resolves outside the working directory, after following
-symbolic links, EGM asks you to confirm it before creating the folder or
-writing there. If you decline or no one can confirm, as in a headless run, the
-files go to the working directory. The answer isn't saved, so a new session
-asks again. A path in your prompt needs no confirmation. Design docs and other
-project files do not move. Claude Code reads a project `AGENTS.md` only when
-the project has no `CLAUDE.md`.
+| File | Written by |
+| :--- | :--- |
+| `concepts_brief.md` | `egm-brainstorm` |
+| `design_draft.md`, then the final `design.md` | `egm-draft` |
+| `*_report.md` and saved URL pages | `egm-review`, `egm-resolve`, `egm-review-loop` |
+| `workflow.md` | `egm-implement` |
 
-Never place scratch briefs, drafts, or reports inside `openspec/`. If the
-working directory or a configured override resolves inside `openspec/`, EGM
-stops and asks you for an output directory outside `openspec/` rather than
-falling back to the working directory.
+`<design>` is a short kebab-case name, chosen when the brainstorm or the draft
+starts. For a design document outside the folder, it is the file name without
+`.md`. For an issue, it is `issue-<number>`. A skill that starts from a file in
+`designs/<design>/` stays in that folder. If the design is unclear, the skill
+lists the folders and asks. Files that belong to no single design, such as a
+drift report or an `egm-lite` checklist, go in the artifact directory itself.
 
-Commit approved specifications in `docs/designs/` (or OpenSpec Change bundles
-in `openspec/changes/<slug>/` and canonical specs in `openspec/specs/`) and
-project rules in `AGENTS.md`. Teammates and agents then use the same committed
-files. Add `.dev/docs` to `.gitignore` only to keep scratch drafts out of git
-before approval.
+Never place scratch briefs, drafts, or reports inside `openspec/`. If the folder
+resolves inside `openspec/`, EGM stops and asks you for an output directory
+outside `openspec/`.
+
+Add `.agent_space/` to `.gitignore` to keep these files out of git. Teammates
+read an approved design in its issue. To commit a design instead, name a target
+such as `docs/designs/<feature>.md`. Commit OpenSpec Change bundles in
+`openspec/changes/<slug>/`, canonical specs in `openspec/specs/`, and project
+rules in `AGENTS.md`.
 
 ## Support Status & Contributing Other Harnesses
 

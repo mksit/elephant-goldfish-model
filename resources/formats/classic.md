@@ -14,10 +14,17 @@
   inside `/egm-drift-report`, also `docs/designs` or any non-`openspec/` file or
   directory such as `src/` or `docs/rfcs/`).
 - Repository containing repo-root `docs/designs/` without `openspec/`.
+- Any other repository without `openspec/` (outside `/egm-drift-report`).
 - First option in the greenfield/hybrid selector (`resources/formats/resolver.md`).
 
 ## Stage Artifacts
 
+- **Design location**: the design is `designs/<design>/design.md` in the
+  artifact directory, `.agent_space/`
+  ([`docs/harnesses.md`](../../docs/harnesses.md#artifact-directory)) wherever
+  this module says `docs/designs/<feature_name>.md`. Draft Step 6 saves it there
+  without the Target Directory gate, and no index is updated. A target that the
+  user names still wins.
 - **Brainstorm (`/egm-brainstorm`)**:
   - **Working brief (Steps 1–3 & Step 4 Options 2–3)**: Scratch
     `concepts_brief.md` inside the resolved scratch directory.
@@ -132,6 +139,28 @@
 - **Critic Review**: Structural validation runs via `egm-structural`.
 - **Post-Resolution (`/egm-resolve` Step 5)**: If edits were applied, verify
   `TargetFile` remains structurally coherent and valid Markdown.
+
+## Design Approval
+
+`/egm-review` runs this once, when a review that included Stage 9 concludes:
+after its last gate, after its consolidated report, or after the findings are
+resolved. The `uninterrupted` mode skips the checkpoints, not this question.
+Skip it for a paused review, or when the repository that `origin` names has no
+issues. If no one can answer, create nothing and end with the question.
+
+1. Name that repository, whether it is public, and the count of unresolved
+   Blockers and Majors. Then ask `"Do you approve this design?"`: Option 0
+   `"Approve the design and create its issue"`; Option 1 `"Not yet"`. If the
+   design has a `Design issue:` line, Option 0 is `"Approve the design and
+   replace the text of its issue"`.
+2. On Option 0, create the issue with the design's title and its full text, or
+   replace the text of the existing issue. If the text is too long for one
+   issue, continue it in comments. Post no secret and no local path: if the
+   design has one, stop and tell the user where. Then add
+   `Design issue: <link>` below the design's title (not in the issue) and share
+   the link.
+3. On Option 1, stop. If the user approves the design later in chat, do step 2
+   then.
 
 ## Write Boundary
 

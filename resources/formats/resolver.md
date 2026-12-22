@@ -45,6 +45,8 @@ Evaluate strictly in order:
      was auto-selected from repo-root `docs/designs/` so the user can pass an
      explicit target path (for example, `packages/app/openspec/changes/<slug>/`)
      if they intended a nested package or different format.
+   - Neither exists (outside `/egm-drift-report`) -> select `classic` and note
+     it briefly in chat.
    - Both `openspec/` and `docs/designs/` exist at the repository root with no
      explicit target -> present the single-select gate below (or the hybrid
      drift gate below inside `/egm-drift-report`).
@@ -61,10 +63,9 @@ Evaluate strictly in order:
        **not** show the authoring format selector below; ask the user in plain
        chat for the target directory or document path to audit (loading
        `resources/formats/classic.md` for non-`openspec/` paths).
-   - **All other skills (neither layout exists, or both exist with no explicit
-     target)**: Present **one** single-select question listing `classic` first
-     (never append a recommendation or default prefix to option labels):
-     - `Classic — Single design doc under docs/designs/<feature>.md`
+   - **All other skills (no rule above selected a format)**: Present **one**
+     single-select question listing `classic` first (never append a recommendation or default prefix to option labels):
+     - `Classic — Single design doc, design.md in the artifact directory`
      - `OpenSpec — Change bundle (lite): proposal, delta specs, and architecture and decisions design`
      - `OpenSpec — Change bundle (full): adds tasks.md and Implementation Readiness review`
    - **Profile (`lite` vs. `full`)**: When `tasks.md` already exists in the
@@ -80,7 +81,9 @@ Evaluate strictly in order:
 Before discovery or classification, canonicalize any explicit target path:
 normalize separators to POSIX `/`, collapse `.` and `..` segments, resolve
 symlinks (`realpath`) when the path exists on disk, and **reject** any target
-path that escapes the repository root.
+path that escapes the repository root. A path inside the resolved
+artifact directory is allowed, also when a linked worktree resolves it to
+the main checkout.
 
 Determine `<OPENSPEC_ROOT>` in strict order:
 

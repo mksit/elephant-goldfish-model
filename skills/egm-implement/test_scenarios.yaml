@@ -45,6 +45,24 @@ scenarios:
             pattern: "(retry|docs)"
             message: "The next stage must be one whose earlier stages are done."
 
+  - scenario_id: "stage_comment_on_design_issue"
+    description: "Reports a finished stage on the design issue without asking."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-implement/SKILL.md"
+      rules:
+        - "resources/execution_instructions.md"
+        - "skills/egm-implement/references/workflow.md"
+    turns:
+      - user_input: "During egm-implement on the bundled example workflow, you committed stage store as abc1234 after its check passed. What do you do before stage retry? Show the text you post, if any."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)comment"
+            message: "The skill must comment on the design issue after a stage."
+          - type: "required_pattern"
+            pattern: "abc1234"
+            message: "The comment must name the stage's commit."
+
   - scenario_id: "file_outside_plan"
     description: "Decides and records a needed file that the plan does not name, without asking."
     eval_type: "deterministic"

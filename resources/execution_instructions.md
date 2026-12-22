@@ -84,10 +84,9 @@ Applies strictly to `egm-brainstorm`, `egm-draft`, and `egm-review` (not
 
 *   **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, summaries, or review reports directly in
-    the chat pane. Write them directly to the working directory (or your
-    harness's artifact directory, if one is configured) via your file-writing
-    tool, share the file path or clickable link in chat, and ask the user for
-    review.
+    the chat pane. Write them directly to the artifact directory
+    (`.agent_space/`) via your file-writing tool, share the file path or
+    clickable link in chat, and ask the user for review.
 *   **Plain-English Standard**: Write concepts briefs, specs, summaries,
     reports, and communications in simple, direct, jargon-free plain English.
     Explain technical mechanisms concretely. Do not summarize away substance or

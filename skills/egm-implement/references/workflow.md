@@ -1,5 +1,5 @@
 ---
-design: docs/designs/webhooks.md
+design: design.md
 stages:
   store:
     title: Store each delivery attempt

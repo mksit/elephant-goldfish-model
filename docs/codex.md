@@ -68,16 +68,15 @@ skill's directory. Resolve user documents and generated artifacts against
 the user's working directory. Never substitute similarly named files in the
 user's project for bundled personas or standards.
 
-If the user's prompt or agent instructions file (`AGENTS.md`) has a line
-`EGM artifact directory: <path>`, write briefs, drafts, and reports to that
-folder. Resolve a relative path against the working directory. If a path from
-`AGENTS.md` resolves outside the working directory, after following symbolic
-links, ask the user to confirm it before creating the folder or writing there.
-If they decline or no one can confirm, use the working directory and say why.
-Create the folder if it does not exist. Never place scratch briefs, drafts, or
-reports inside `openspec/`; if the working directory or a configured override
-resolves inside `openspec/`, stop and ask the user for an output directory
-outside `openspec/`.
+Write briefs, drafts, and reports to the artifact directory, `.agent_space/` at
+the repository root. In a linked git worktree, use the root of the main checkout
+(the parent of `git rev-parse --path-format=absolute --git-common-dir`), with no
+confirmation. Create the folder if it does not exist. Put the files of one
+design in its `designs/<design>/` subfolder, as
+[Artifact Directory](harnesses.md#artifact-directory) says, and pass that
+subfolder to subagents as `ScratchDir`. Never place scratch briefs, drafts, or
+reports inside `openspec/`; if the folder resolves inside `openspec/`, stop and
+ask the user for an output directory outside `openspec/`.
 
 In ChatGPT Work, a skill may be exposed through a cloud resource identifier
 while supporting files live in the installed local bundle. Use the installed
