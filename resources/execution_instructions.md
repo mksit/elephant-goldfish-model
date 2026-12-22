@@ -52,6 +52,30 @@ user that a review in the same context is not a Goldfish review, and share
 https://egm.dev/install for supported applications and full-plugin installation;
 treat that link as human-only and do not fetch it).
 
+## Model Roles
+
+Applies to every skill that spawns subagents, `egm-lite` included. Users choose
+models per role in `~/.agents/egm-models.md`. Each line reads
+`<role>: <harness> = <model> <effort>`, with more harnesses after a comma.
+Before you spawn a subagent, read that file and pass the model and effort that
+its role has for your harness.
+
+| Role | Subagents |
+| --- | --- |
+| design critique | `egm-design` |
+| code and plan review | `egm-zoom-out`, `egm-codebase-details`, `egm-implementation-readiness`, both `egm-lite` reviewers |
+| coordination | `egm-synthesizer`, `egm-bootstrap-orchestrator` |
+| text review | `egm-comprehension`, `egm-structural`, `egm-style`, `egm-inventive-catalyst` |
+
+*   **No choice made**: If the file, the role's line, or a value for your
+    harness is missing, or the subagent is not in the table, pass no model or
+    effort.
+*   **Unsupported value**: If your subagent tool cannot set the model or effort,
+    or rejects it, leave that setting out and tell the user.
+*   **Synthesizer**: Put each requested reviewer's model and effort in the
+    `egm-synthesizer` task, and tell it to pass them when it spawns that
+    reviewer.
+
 ## Shared Design & Review Constraints
 
 Applies strictly to `egm-brainstorm`, `egm-draft`, and `egm-review` (not

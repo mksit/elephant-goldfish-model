@@ -99,6 +99,9 @@ and pass absolute paths to the persona, standards, target document, and
 explicitly selected reading list. Do not pass the parent transcript, private
 reasoning, or answers the document is supposed to explain.
 
+Before you spawn any subagent, follow *Model Roles* in
+`resources/execution_instructions.md`, resolved against the plugin root.
+
 Require the reviewer to read its persona, target, and every supplied standard
 before returning findings. A missing read or inaccessible file is an incomplete
 review, not a clean result. Verify native tool results when the host exposes
